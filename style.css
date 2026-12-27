@@ -720,9 +720,22 @@ a:hover {
 .doc-content .highlight-box {
     background: rgba(76, 175, 80, 0.06);
     border-left: 4px solid var(--accent);
-    padding: clamp(1rem, 1.8vw, 1.5rem) clamp(1.2rem, 2vw, 1.8rem);
+    padding: clamp(0.8rem, 1.4vw, 1.2rem) clamp(1.2rem, 2vw, 1.8rem);
     border-radius: 0 var(--radius) var(--radius) 0;
-    margin: 1.2rem 0;
+    margin: 1rem 0;
+    line-height: 1.7;
+}
+
+.doc-content .highlight-box > :last-child {
+    margin-bottom: 0;
+}
+
+.doc-content .highlight-box p {
+    margin-bottom: 0.5rem;
+}
+
+.doc-content .highlight-box p:last-child {
+    margin-bottom: 0;
 }
 
 .doc-content .highlight-box strong {
