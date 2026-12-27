@@ -1,0 +1,37 @@
+# ============================================================
+# 方块狂想曲 Wiki · 功能开关
+# 修改后刷新页面生效
+# 格式：KEY=VALUE；# 开头为注释
+# 布尔值支持 true/false、1/0、yes/no、on/off
+# ============================================================
+
+# 调试日志
+ENABLE_DEBUG=false
+
+# 版本与页面缓存
+ENABLE_VERSION_CHECK=true
+ENABLE_PAGE_CACHE=true
+CACHE_MAX_AGE=300000
+
+# 路由与页面脚本
+ENABLE_HASH_ROUTING=true
+ENABLE_PAGE_SCRIPT_EXEC=true
+
+# 常驻界面
+ENABLE_SIDEBAR=true
+ENABLE_CARDS=true
+ENABLE_MOBILE_SIDEBAR=true
+ENABLE_AUTH_UI=true
+
+# 房间号横幅
+ENABLE_ROOM_BANNER=true
+
+# 关服相关内容
+ENABLE_SHUTDOWN_BANNER=true
+ENABLE_HOME_SHUTDOWN_NOTICE=true
+
+# 可选功能
+ENABLE_QUOTES=true
+QUOTE_INTERVAL=8000
+ENABLE_GISCUS=true
+ENABLE_IMAGE_GALLERY=true
