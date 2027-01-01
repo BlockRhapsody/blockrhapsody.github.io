@@ -785,11 +785,12 @@
         if (navActions && !document.getElementById('searchBtn')) {
             var btn = document.createElement('button');
             btn.id = 'searchBtn';
-            btn.className = 'nav-btn';
+            btn.className = 'nav-btn search-nav-btn';
             btn.title = '搜索 (Ctrl+K)';
+            btn.setAttribute('aria-label', '搜索');
             btn.innerHTML = '<i class="fas fa-search"></i> <span class="hide-on-mobile">搜索</span>';
             btn.addEventListener('click', openSearchModal);
-            navActions.insertBefore(btn, navActions.firstChild);
+            navActions.appendChild(btn);
         }
 
         if (document.getElementById('searchModal')) return;
