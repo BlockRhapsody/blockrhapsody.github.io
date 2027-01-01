@@ -1,7 +1,7 @@
 // ============================================================
 // 方块狂想曲 Wiki · 启动器
-// 读取 config.txt → 初始化 UI / 功能 / 路由
-// 依赖：config.js、core.js、ui.js、features.js
+// 读取 config.txt → 初始化 UI / 登录 / 功能 / 搜索 / 路由
+// 依赖：config.js、core.js、ui.js、features.js、search.js、auth.js
 // ============================================================
 (function () {
     'use strict';
@@ -36,8 +36,16 @@
                 window.WIKI_UI.initUI();
             }
 
+            if (window.WIKI_AUTH && typeof window.WIKI_AUTH.initAuth === 'function') {
+                window.WIKI_AUTH.initAuth();
+            }
+
             if (window.WIKI_FEATURES && typeof window.WIKI_FEATURES.initFeatures === 'function') {
                 window.WIKI_FEATURES.initFeatures();
+            }
+
+            if (window.WIKI_SEARCH && typeof window.WIKI_SEARCH.initSearch === 'function') {
+                window.WIKI_SEARCH.initSearch();
             }
 
             if (window.WIKI && window.WIKI.router) {
