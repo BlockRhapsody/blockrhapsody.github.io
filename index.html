@@ -42,10 +42,10 @@
                 <span class="hide-on-mobile" id="userDisplay" style="display:none;color:var(--text-secondary);font-size:clamp(0.7rem, 0.9vw, 0.9rem);">
                     <i class="fas fa-user"></i> <span id="usernameDisplay"></span>
                 </span>
-                <a id="loginBtn" href="#" class="nav-btn hide-on-mobile" onclick="openLoginModal(event)">
-                    <i class="fas fa-sign-in-alt"></i> 登录
+                <a id="loginBtn" href="#" class="nav-btn hide-on-mobile">
+                    <i class="fab fa-github"></i> 登录
                 </a>
-                <a id="logoutBtn" href="#" style="display:none;" class="nav-btn hide-on-mobile" onclick="logout(event)">
+                <a id="logoutBtn" href="#" style="display:none;" class="nav-btn hide-on-mobile">
                     <i class="fas fa-sign-out-alt"></i> 退出
                 </a>
                 <button class="nav-btn hide-on-mobile" onclick="clearCacheAndReload()" title="清除缓存并刷新">
@@ -75,8 +75,8 @@
                 <span id="sidebarUsername"></span>
             </div>
             <div class="sidebar-auth">
-                <a id="sidebarLoginBtn" href="#" onclick="openLoginModal(event)">登录</a>
-                <a id="sidebarLogoutBtn" href="#" style="display:none;" onclick="logout(event)">退出</a>
+                <a id="sidebarLoginBtn" href="#">GitHub 登录</a>
+                <a id="sidebarLogoutBtn" href="#" style="display:none;">退出</a>
             </div>
         </div>
     </div>
@@ -130,28 +130,14 @@
         <p>&copy; 2026 方块狂想曲服务器 · 由 <a href="https://github.com/BlockRhapsody" target="_blank" rel="noopener">BlockRhapsody</a> 维护</p>
     </footer>
 
-    <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-        <div class="modal-box">
-            <h2 id="loginModalTitle">登录 · 我们将会保护您的信息</h2>
-            <p class="modal-sub">输入你的中国版账号名称</p>
-            <div class="input-group">
-                <label for="loginUsername">用户名</label>
-                <input type="text" id="loginUsername" placeholder="输入中国版账号名" maxlength="32" />
-            </div>
-            <div class="modal-error" id="loginError">请输入用户名</div>
-            <div class="modal-actions">
-                <button class="btn-primary" onclick="login()">登 录</button>
-                <button class="btn-secondary" onclick="closeLoginModal()">取消</button>
-            </div>
-        </div>
-    </div>
-
     <!-- ===== 数据与启动脚本 ===== -->
     <script src="/data.js"></script>
     <script defer src="/js/config.js"></script>
     <script defer src="/js/core.js"></script>
     <script defer src="/js/ui.js"></script>
     <script defer src="/js/features.js"></script>
+    <script defer src="/js/search.js"></script>
+    <script defer src="/js/auth.js"></script>
     <script defer src="/js/boot.js"></script>
 </body>
 </html>
