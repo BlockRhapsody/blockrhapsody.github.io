@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>GitHub 登录回调</title>
+</head>
+<body>
+<script>
+(function () {
+    var params = new URLSearchParams(window.location.search);
+    var code = params.get('code');
+    var error = params.get('error');
+    var errorDesc = params.get('error_description') || '';
+
+    if (window.opener) {
+        window.opener.postMessage({
+            type: 'github-oauth-result',
+            code: code || '',
+            error: error || '',
+            errorDescription: errorDesc
+        }, window.location.origin);
+    }
+    window.close();
+})();
+</script>
+</body>
+</html>
