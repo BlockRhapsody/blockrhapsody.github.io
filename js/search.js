@@ -1,6 +1,6 @@
 // ============================================================
 // 方块狂想曲 Wiki · 搜索 API 模块
-// 纯数据 API：不创建 UI、不绑定事件、不注入样式、不操作页面滚动
+// 纯数据 API：不创建 UI、不绑定事件、不注入样式、不操作滚动
 // 依赖：js/config.js、data.js（pagePathMap / displayNames）
 // 暴露：window.WIKI_SEARCH
 //
