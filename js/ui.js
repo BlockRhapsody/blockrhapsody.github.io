@@ -376,188 +376,6 @@
     }
 
     // ============================================================
-    // 登录
-    // ============================================================
-    function hideAuthElements() {
-        var ids = [
-            'loginBtn', 'logoutBtn', 'userDisplay',
-            'sidebarUser', 'sidebarLoginBtn', 'sidebarLogoutBtn'
-        ];
-
-        ids.forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el) el.style.display = 'none';
-        });
-
-        var sidebarAuth = document.querySelector('.sidebar-auth');
-        if (sidebarAuth) sidebarAuth.style.display = 'none';
-    }
-
-    function updateAuthUI() {
-        if (!cfg('ENABLE_AUTH_UI', true)) {
-            hideAuthElements();
-            return;
-        }
-
-        var token = null;
-        var username = null;
-
-        try {
-            token = localStorage.getItem('token');
-            username = localStorage.getItem('username');
-        } catch (e) {}
-
-        var loginBtn = document.getElementById('loginBtn');
-        var logoutBtn = document.getElementById('logoutBtn');
-        var userDisplay = document.getElementById('userDisplay');
-        var usernameDisplay = document.getElementById('usernameDisplay');
-
-        var sidebarUser = document.getElementById('sidebarUser');
-        var sidebarUsername = document.getElementById('sidebarUsername');
-        var sidebarLoginBtn = document.getElementById('sidebarLoginBtn');
-        var sidebarLogoutBtn = document.getElementById('sidebarLogoutBtn');
-        var sidebarAuth = document.querySelector('.sidebar-auth');
-
-        if (sidebarAuth) sidebarAuth.style.display = '';
-
-        if (token && username) {
-            if (loginBtn) loginBtn.style.display = 'none';
-            if (logoutBtn) logoutBtn.style.display = 'inline-flex';
-            if (userDisplay) userDisplay.style.display = 'inline-block';
-            if (usernameDisplay) usernameDisplay.textContent = username;
-
-            if (sidebarUser) sidebarUser.style.display = 'flex';
-            if (sidebarUsername) sidebarUsername.textContent = username;
-            if (sidebarLoginBtn) sidebarLoginBtn.style.display = 'none';
-            if (sidebarLogoutBtn) sidebarLogoutBtn.style.display = 'inline';
-        } else {
-            if (loginBtn) loginBtn.style.display = 'inline-flex';
-            if (logoutBtn) logoutBtn.style.display = 'none';
-            if (userDisplay) userDisplay.style.display = 'none';
-
-            if (sidebarUser) sidebarUser.style.display = 'none';
-            if (sidebarLoginBtn) sidebarLoginBtn.style.display = 'inline';
-            if (sidebarLogoutBtn) sidebarLogoutBtn.style.display = 'none';
-        }
-    }
-
-    function openLoginModal(e) {
-        if (e) e.preventDefault();
-        if (!cfg('ENABLE_AUTH_UI', true)) return;
-
-        var modal = document.getElementById('loginModal');
-        if (!modal) return;
-
-        modal.classList.add('active');
-
-        var input = document.getElementById('loginUsername');
-        var errorEl = document.getElementById('loginError');
-
-        if (input) input.value = '';
-        if (errorEl) errorEl.classList.remove('show');
-
-        setTimeout(function () {
-            if (input) input.focus();
-        }, 100);
-    }
-
-    function closeLoginModal() {
-        var modal = document.getElementById('loginModal');
-        if (modal) modal.classList.remove('active');
-    }
-
-    function login() {
-        if (!cfg('ENABLE_AUTH_UI', true)) return;
-
-        var input = document.getElementById('loginUsername');
-        var errorEl = document.getElementById('loginError');
-        var username = input ? input.value.trim() : '';
-
-        if (!username) {
-            if (errorEl) {
-                errorEl.textContent = '请输入用户名';
-                errorEl.classList.add('show');
-            }
-            return;
-        }
-
-        if (username.length < 2) {
-            if (errorEl) {
-                errorEl.textContent = '用户名至少2个字符';
-                errorEl.classList.add('show');
-            }
-            return;
-        }
-
-        try {
-            localStorage.setItem('token', 'mock-token');
-            localStorage.setItem('username', username);
-        } catch (e) {}
-
-        closeLoginModal();
-        updateAuthUI();
-    }
-
-    function logout(e) {
-        if (e) e.preventDefault();
-        if (!cfg('ENABLE_AUTH_UI', true)) return;
-
-        try {
-            localStorage.removeItem('token');
-            localStorage.removeItem('username');
-        } catch (e) {}
-
-        updateAuthUI();
-    }
-
-    function handleGlobalKeydown(e) {
-        if (e.key !== 'Escape') return;
-
-        var modal = document.getElementById('loginModal');
-        if (modal && modal.classList.contains('active')) {
-            closeLoginModal();
-        }
-    }
-
-    function initAuth() {
-        if (!cfg('ENABLE_AUTH_UI', true)) {
-            updateAuthUI();
-
-            var modal = document.getElementById('loginModal');
-            if (modal) modal.style.display = 'none';
-            return;
-        }
-
-        var loginUsername = document.getElementById('loginUsername');
-        if (loginUsername) {
-            loginUsername.removeEventListener('keydown', handleLoginKeydown);
-            loginUsername.addEventListener('keydown', handleLoginKeydown);
-        }
-
-        var loginModal = document.getElementById('loginModal');
-        if (loginModal) {
-            loginModal.setAttribute('role', 'dialog');
-            loginModal.setAttribute('aria-modal', 'true');
-
-            loginModal.removeEventListener('click', handleLoginModalClick);
-            loginModal.addEventListener('click', handleLoginModalClick);
-        }
-
-        document.removeEventListener('keydown', handleGlobalKeydown);
-        document.addEventListener('keydown', handleGlobalKeydown);
-
-        updateAuthUI();
-    }
-
-    function handleLoginKeydown(e) {
-        if (e.key === 'Enter') login();
-    }
-
-    function handleLoginModalClick(e) {
-        if (e.target === this) closeLoginModal();
-    }
-
-    // ============================================================
     // 房间号横幅
     // ============================================================
     function initRoomStatus() {
@@ -649,7 +467,6 @@
         renderCards();
         initCards();
         initMobileSidebar();
-        initAuth();
         initRoomStatus();
         initHomeShutdownNotice();
         initSidebarHeader();
@@ -664,17 +481,11 @@
         renderCards: renderCards,
         initCards: initCards,
         initMobileSidebar: initMobileSidebar,
-        initAuth: initAuth,
         initRoomStatus: initRoomStatus,
         initHomeShutdownNotice: initHomeShutdownNotice,
         updateActiveState: updateActiveState,
         clearActiveState: clearActiveState,
-        closeSidebarIfMobile: closeSidebarIfMobile,
-        openLoginModal: openLoginModal,
-        closeLoginModal: closeLoginModal,
-        login: login,
-        logout: logout,
-        updateAuthUI: updateAuthUI
+        closeSidebarIfMobile: closeSidebarIfMobile
     };
 
     window.openLoginModal = openLoginModal;
